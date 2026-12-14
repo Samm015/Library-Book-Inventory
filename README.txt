@@ -14,8 +14,8 @@ SETUP
 4. Check db.php. Defaults are user "root" with an empty password (XAMPP). Change if yours differ.
 
 RUNNING THE APPLICATION
-- Records page : http://localhost/library_inventory/index.php
-- Add book form: http://localhost/library_inventory/create.php
+- Records page : http://localhost/Library-Book-Inventory/index.php
+- Add book form: http://localhost/Library-Book-Inventory/create.php
 Note: Bootstrap is loaded from a CDN, so an internet connection is needed for full styling.
 
 FEATURES (Laboratory 1 scope)

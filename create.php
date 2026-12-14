@@ -5,10 +5,11 @@
  */
 session_start();
 require_once 'db.php';
+require_once 'helpers.php';
 
 // Allowed values for the dropdowns (also used for server-side validation).
-$genres    = ['Fiction', 'Non-Fiction', 'Fantasy', 'Science', 'History', 'Biography', 'Mystery', 'Romance', 'Technology', 'Other'];
-$languages = ['English', 'Filipino', 'Spanish', 'French', 'Japanese', 'Chinese', 'Korean', 'German', 'Other'];
+$genres    = get_genres();
+$languages = get_languages();
 
 $currentYear = (int) date('Y');
 $minYear     = 1000;
@@ -23,32 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['language']        = trim($_POST['language'] ?? '');
     $old['year_of_release'] = trim($_POST['year_of_release'] ?? '');
 
-    // 2. Validate.
-    if ($old['title'] === '') {
-        $errors[] = 'Title is required.';
-    } elseif (mb_strlen($old['title']) > 150) {
-        $errors[] = 'Title must not exceed 150 characters.';
-    }
-
-    if ($old['genre'] === '') {
-        $errors[] = 'Genre is required.';
-    } elseif (!in_array($old['genre'], $genres, true)) {
-        $errors[] = 'Please choose a valid genre from the list.';
-    }
-
-    if ($old['language'] === '') {
-        $errors[] = 'Language is required.';
-    } elseif (!in_array($old['language'], $languages, true)) {
-        $errors[] = 'Please choose a valid language from the list.';
-    }
-
-    if ($old['year_of_release'] === '') {
-        $errors[] = 'Year of Release is required.';
-    } elseif (filter_var($old['year_of_release'], FILTER_VALIDATE_INT) === false) {
-        $errors[] = 'Year of Release must be a whole number (e.g., 2015).';
-    } elseif ((int) $old['year_of_release'] < $minYear || (int) $old['year_of_release'] > $currentYear) {
-        $errors[] = "Year of Release must be between {$minYear} and {$currentYear}.";
-    }
+    // 2. Validate (the rules are in helpers.php, shared with edit.php).
+    $errors = validate_book($old);
 
     // 3. Insert only if there are no errors.
     if (empty($errors)) {
@@ -64,49 +41,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             // Success message is passed to index.php through the session (flash message).
-            $_SESSION['flash_success'] = 'Book "' . $old['title'] . '" was added successfully.';
-            header('Location: index.php');
-            exit;
+            redirect_with_message('success', 'Book "' . $old['title'] . '" was added successfully.');
         } catch (PDOException $e) {
             $errors[] = 'The record could not be saved. Please try again.';
         }
     }
 }
 
-/** Short helper to escape output (prevents XSS). */
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
+$pageTitle   = 'Add Book';
+$activePage  = 'add';
+$bannerLabel = 'New Arrival';
+$bannerTitle = 'Add a New Book';
+$bannerText  = 'Fill in the details below to put a new book on the shelf.';
+require 'header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add Book | Library Book Inventory</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-</head>
-<body>
 
-<nav class="navbar navbar-expand-sm navbar-dark app-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="index.php">Library Book Inventory</a>
-        <div class="navbar-nav ms-auto flex-row gap-3">
-            <a class="nav-link" href="index.php">Book Records</a>
-            <a class="nav-link active" href="create.php">Add Book</a>
-        </div>
-    </div>
-</nav>
-
-<main class="container py-4">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
 
-            <div class="card shadow-sm">
+            <div class="card">
                 <div class="card-body p-4">
-                    <h1 class="h4 mb-1">Add a New Book</h1>
+                    <h2 class="h4 mb-1">Book Details</h2>
                     <p class="text-muted small">Fields marked <span class="text-danger">*</span> are required.</p>
 
                     <?php if (!empty($errors)): ?>
@@ -166,7 +121,5 @@ function e(string $value): string
 
         </div>
     </div>
-</main>
 
-</body>
-</html>
+<?php require 'footer.php'; ?>

@@ -1,33 +1,381 @@
-/* Custom styles layered on top of Bootstrap 5 */
+/* =====================================================================
+   Library Book Inventory - cozy bookstore theme
+   Bold bookstore look (dark header, clean cards, uppercase labels)
+   with warm library colors (wood brown, cream paper, brass accents).
+   Layered on top of Bootstrap 5.
+   ===================================================================== */
 
-body {
-    background-color: #f4f6f9;
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    color: #212529;
+/* ---------- 1. Colors and fonts (change them here, everywhere updates) ---------- */
+:root {
+    --espresso: #2a1d15;   /* darkest wood: navbar, footer */
+    --walnut:   #4a3222;   /* banner and headings */
+    --leather:  #a4571f;   /* main button color */
+    --brass:    #c9a15a;   /* gold accents */
+    --cream:    #f3e9d6;   /* page background */
+    --paper:    #fffaf0;   /* cards and table */
+    --line:     #e2d2b3;   /* soft borders */
+    --ink:      #3a2a1d;   /* body text */
+    --muted:    #7a6650;   /* small gray-brown text */
+    --forest:   #31523a;   /* success / Edit */
+    --oxblood:  #8e2a2a;   /* danger / Delete */
+
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:  "Source Sans 3", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
 
+/* ---------- 2. Page ---------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream) radial-gradient(ellipse at top, #fbf3e3 0%, var(--cream) 65%);
+    background-attachment: fixed;
+    font-family: var(--sans);
+    color: var(--ink);
+}
+
+h1, h2, h3, h4, .h4 {
+    font-family: var(--serif);
+    color: var(--walnut);
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.page-content {
+    flex: 1;                 /* pushes the footer to the bottom */
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ---------- 3. Navigation bar ---------- */
 .app-navbar {
-    background-color: #1f3a5f;
+    background-color: var(--espresso);
+    border-bottom: 3px solid var(--brass);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+
+.app-navbar .nav-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e3d3b4;
+    border-bottom: 2px solid transparent;
+}
+
+.app-navbar .nav-link:hover {
+    color: #ffffff;
 }
 
 .app-navbar .nav-link.active {
-    font-weight: 600;
-    border-bottom: 2px solid #ffffff;
+    color: #ffffff;
+    border-bottom: 2px solid var(--brass);
 }
 
+/* ---------- 4. Banner (looks like the top of a bookshelf) ---------- */
+.shop-banner {
+    background-color: var(--walnut);
+    /* faint vertical lines, like wood grain / book spines */
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0,
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 9px
+    );
+    color: var(--paper);
+    padding: 2.25rem 0 2rem;
+    border-bottom: 8px solid var(--espresso);          /* the shelf edge */
+    box-shadow: 0 6px 12px rgba(42, 29, 21, 0.2);
+}
+
+.shop-banner .eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+}
+
+.shop-banner h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--paper);
+}
+
+.shop-banner .banner-text {
+    margin: 0;
+    max-width: 40rem;
+    color: #e5d6b8;
+}
+
+/* ---------- 5. Cards and table ---------- */
 .card {
-    border: 0;
-    border-radius: 0.6rem;
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    box-shadow: 0 6px 18px rgba(74, 50, 34, 0.12);
+    overflow: hidden;
+}
+
+.table {
+    --bs-table-bg: var(--paper);
+    --bs-table-color: var(--ink);
+    --bs-table-border-color: #eadcc0;
+}
+
+.table-dark {                       /* the table heading row */
+    --bs-table-bg: var(--espresso);
+    --bs-table-color: #f3e6c9;
+    --bs-table-border-color: #3d2c20;
 }
 
 .table thead th {
     white-space: nowrap;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
 }
 
-/* Keep the form comfortable on small screens */
+.table-striped {
+    --bs-table-striped-bg: #f8eed9;
+    --bs-table-striped-color: var(--ink);
+}
+
+.table-hover {
+    --bs-table-hover-bg: #f0e0c0;
+    --bs-table-hover-color: var(--ink);
+}
+
+.book-title {
+    font-weight: 600;
+    color: var(--walnut);
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+/* small rounded label for the genre */
+.tag {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    background-color: #efe0c2;
+    color: #5b4330;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* number of books next to the heading */
+.count-badge {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    margin-left: 0.4rem;
+    border-radius: 999px;
+    background-color: var(--brass);
+    color: var(--espresso);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* the details list on the delete confirmation page */
+.book-details {
+    margin-bottom: 1.5rem;
+}
+
+.book-details dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.book-details dd {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--walnut);
+}
+
+/* ---------- 6. Forms ---------- */
+.form-label {
+    font-weight: 600;
+    color: var(--walnut);
+}
+
+.form-control,
+.form-select {
+    background-color: #fffdf7;
+    border: 1px solid #cdb893;
+    color: var(--ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--leather);
+    box-shadow: 0 0 0 0.2rem rgba(164, 87, 31, 0.2);
+}
+
+.form-control:disabled {
+    background-color: #efe5d0;
+    color: var(--muted);
+}
+
+/* ---------- 7. Buttons (Bootstrap color variables replaced with our colors) ---------- */
+.btn {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 0.35rem;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff8ea;
+    --bs-btn-bg: #a4571f;
+    --bs-btn-border-color: #a4571f;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #874517;
+    --bs-btn-hover-border-color: #874517;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #733a12;
+    --bs-btn-active-border-color: #733a12;
+    --bs-btn-focus-shadow-rgb: 164, 87, 31;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #5b4330;
+    --bs-btn-border-color: #b9a27f;
+    --bs-btn-hover-color: #fff8ea;
+    --bs-btn-hover-bg: #5b4330;
+    --bs-btn-hover-border-color: #5b4330;
+    --bs-btn-active-color: #fff8ea;
+    --bs-btn-active-bg: #4a3322;
+    --bs-btn-active-border-color: #4a3322;
+    --bs-btn-focus-shadow-rgb: 91, 67, 48;
+}
+
+.btn-outline-success {              /* Edit button */
+    --bs-btn-color: #31523a;
+    --bs-btn-border-color: #31523a;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #31523a;
+    --bs-btn-hover-border-color: #31523a;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #264130;
+    --bs-btn-active-border-color: #264130;
+    --bs-btn-focus-shadow-rgb: 49, 82, 58;
+}
+
+.btn-outline-danger {               /* Delete link in the table */
+    --bs-btn-color: #8e2a2a;
+    --bs-btn-border-color: #8e2a2a;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #8e2a2a;
+    --bs-btn-hover-border-color: #8e2a2a;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #731f1f;
+    --bs-btn-active-border-color: #731f1f;
+    --bs-btn-focus-shadow-rgb: 142, 42, 42;
+}
+
+.btn-danger {                       /* "Yes, Delete" button */
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #8e2a2a;
+    --bs-btn-border-color: #8e2a2a;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #731f1f;
+    --bs-btn-hover-border-color: #731f1f;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #5e1818;
+    --bs-btn-active-border-color: #5e1818;
+    --bs-btn-focus-shadow-rgb: 142, 42, 42;
+}
+
+/* ---------- 8. Messages ---------- */
+.alert-success {
+    --bs-alert-color: #2d4a33;
+    --bs-alert-bg: #e5eddc;
+    --bs-alert-border-color: #b8cdb0;
+}
+
+.alert-danger {
+    --bs-alert-color: #7a2323;
+    --bs-alert-bg: #f6e0d8;
+    --bs-alert-border-color: #e3b4a6;
+}
+
+.alert-warning {
+    --bs-alert-color: #6b4a12;
+    --bs-alert-bg: #f9ecc9;
+    --bs-alert-border-color: #e6cf94;
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+    padding: 1.25rem 0;
+    background-color: var(--espresso);
+    border-top: 3px solid var(--brass);
+    color: #d8c7a6;
+    font-size: 0.9rem;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- 10. Small screens ---------- */
 @media (max-width: 575.98px) {
     main.container {
         padding-left: 0.75rem;
         padding-right: 0.75rem;
+    }
+
+    .app-navbar .navbar-brand {
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+    }
+
+    .shop-banner {
+        padding: 1.5rem 0 1.4rem;
+    }
+
+    /* make the records table fit a phone so Edit and Delete stay visible */
+    .table thead th {
+        white-space: normal;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+    }
+
+    .table > :not(caption) > * > * {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+    }
+
+    .actions-cell {
+        white-space: normal;
+    }
+
+    .actions-cell .btn {
+        display: block;
+        width: 100%;
+    }
+
+    .actions-cell .btn + .btn {
+        margin-top: 0.3rem;
     }
 }
